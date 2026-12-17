@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Discover anime, manga, manhwa, and manhua with AniAtlas.">
+  <title>AniAtlas — Anime, Manga, Manhwa &amp; Manhua</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7959' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9.5' r='5.8'/%3E%3Cellipse cx='12' cy='9.5' rx='2.7' ry='5.8'/%3E%3Cpath d='M6.2 9.5h11.6M7.3 6.5h9.4M7.3 12.5h9.4M2 15.5c3.5-1 6.8-.3 10 1.8 3.2-2.1 6.5-2.8 10-1.8v4.5c-3.5-1-6.8-.3-10 1.8-3.2-2.1-6.5-2.8-10-1.8zM12 17.3v4.5'/%3E%3Cpath fill='%23ff7959' stroke='none' d='M4.5 2l.7 1.8L7 4.5l-1.8.7-.7 1.8-.7-1.8L2 4.5l1.8-.7z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#101116;
+      --surface:#191b22;
+      --elevated:#22242e;
+      --line:#30313a;
+      --text:#f6f4f3;
+      --muted:#b1b0bb;
+      --coral:#ff7959;
+      --theme-bg:#101116;
+      --theme-glow:rgba(255,121,89,0.08);
+      --theme-accent:#ff7959;
+      --shell:1320px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:1rem}
+    body{
+      margin:0;min-height:100vh;display:flex;flex-direction:column;
+      background-color:var(--theme-bg);
+      background-image:
+        radial-gradient(circle at 78% 10%, var(--theme-glow) 0%, transparent 54%),
+        radial-gradient(circle at 14% 44%, color-mix(in srgb, var(--theme-accent) 9%, transparent) 0%, transparent 50%),
+        radial-gradient(circle at 50% 95%, color-mix(in srgb, var(--theme-accent) 6%, transparent) 0%, transparent 60%);
+      color:var(--text);font:400 1rem/1.55 "DM Sans",Arial,sans-serif;
+      transition:background-color .55s ease, color .3s ease;
+    }
+    .ambient-watermark{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:0;transition:opacity .65s ease}
+    body.has-title-theme .ambient-watermark{opacity:1}
+    .ambient-watermark-art{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:.09;filter:blur(42px) saturate(1.45);transform:scale(1.08)}
+    .ambient-watermark-motif{position:absolute;right:4vw;bottom:6vh;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:clamp(4rem,10vw,9.5rem);line-height:.88;text-transform:uppercase;letter-spacing:-.03em;color:var(--theme-accent);opacity:.055;user-select:none;text-align:right;max-width:70vw}
+    header,main,footer{position:relative;z-index:1}
+    main{flex:1;width:100%;padding-block:26px 72px}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit;color:inherit}
+    button,select{cursor:pointer}
+    button{background:none;border:0}
+    svg.icon,#search-form svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    img{max-width:100%;display:block}
+    h1,h2,h3,p{margin:0}
+    .shell{max-width:var(--shell);width:calc(100% - clamp(40px,8.2vw,128px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:40;border-bottom:1px solid color-mix(in srgb, var(--theme-accent) 24%, #292a32);background:color-mix(in srgb, var(--theme-bg) 88%, #0a0b0e);backdrop-filter:blur(14px)}
+    .header-inner{min-height:73px;display:flex;align-items:center;gap:clamp(16px,3vw,40px)}
+    .brand{font-size:1.55rem;font-weight:850;letter-spacing:-1.35px;display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
+    .brand svg{margin-right:9px;color:var(--theme-accent);flex:none}
+    .brand span{color:var(--theme-accent)}
+    nav.main-nav{display:flex;align-self:stretch;gap:20px;align-items:center}
+    nav.main-nav a,nav.main-nav button.nav-pill-btn{display:flex;position:relative;align-items:center;gap:6px;font-size:.92rem;font-weight:600;color:var(--muted);white-space:nowrap;height:100%}
+    nav.main-nav a[aria-current]{color:var(--text)}
+    nav.main-nav a[aria-current]::after{content:"";background:var(--theme-accent);position:absolute;bottom:0;height:3px;left:0;right:0;border-radius:4px 4px 0 0}
+    nav.main-nav a:hover,nav.main-nav button.nav-pill-btn:hover,.text-link:hover{color:var(--theme-accent)}
+    .dl-count-badge{background:var(--theme-accent);color:#141010;font-size:.72rem;font-weight:800;padding:1px 7px;border-radius:999px}
+    #search-form{margin-left:auto;display:flex;align-items:center;gap:9px;padding:0 12px;height:39px;width:clamp(185px,20vw,270px);background:#1b1c23;border:1px solid #34353e;border-radius:8px;color:var(--muted)}
+    #search-form:focus-within{border-color:var(--theme-accent)}
+    #search{min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:.88rem;color:var(--text)}
+    kbd{font:500 .78rem "DM Sans",sans-serif;line-height:20px;text-align:center;min-width:19px;border:1px solid #41424a;border-radius:4px;color:#bab9c2;padding:0 4px}
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;display:flex;align-items:center;border-radius:18px;border:1px solid #33313c;background:radial-gradient(circle at 75% 35%, #3d2838 0%, #1d1e2b 52%, #13141c 100%)}
+    .hero-art,.hero-shade{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+    .hero-art{object-fit:cover;object-position:62% 28%}
+    .hero-shade{background:linear-gradient(90deg,rgba(13,14,23,.96) 0%,rgba(16,15,25,.88) 38%,rgba(21,18,31,.48) 68%,rgba(21,18,31,.25) 100%)}
+    .hero-copy{padding:36px clamp(25px,3.75vw,59px);max-width:680px}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:color-mix(in srgb, var(--theme-accent) 82%, #fff);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow::before{content:"";height:2px;width:24px;background:var(--theme-accent)}
+    .hero h1,.page-title,.detail-title{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:.96;text-transform:uppercase}
+    .hero h1{font-size:clamp(3.4rem,5.4vw,5.2rem);margin:13px 0 14px}
+    .hero h1 span{color:var(--coral)}
+    .hero-copy>p{max-width:510px;color:#e0dce0;line-height:1.55}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+    .button,.chip,.text-link,.back{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+    .button{padding:11px 19px;border-radius:8px;font-size:.92rem;font-weight:750;border:1px solid transparent;min-height:43px;transition:all .18s ease}
+    .primary{background:var(--theme-accent);color:#181210}
+    .primary:hover{filter:brightness(1.1);color:#181210}
+    .secondary{color:#faf5f4;background:rgba(27,26,35,.85);border-color:#66616d}
+    .secondary:hover{background:#38343f;color:#fff}
+
+    /* Sections & Grid */
+    .home-section{margin-top:36px}
+    .section-row{display:flex;gap:15px;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+    .section-row h2{font-size:clamp(1.45rem,2vw,1.85rem);font-weight:750;letter-spacing:-.045em;line-height:1.2}
+    .section-title-icon{display:inline-flex;align-items:center;gap:10px}
+    .section-title-icon .icon{width:22px;height:22px;color:var(--theme-accent)}
+    .text-link,.back{font-size:.9rem;font-weight:650;color:#c8c5cb;gap:7px}
+    .chips{display:flex;gap:9px;flex-wrap:wrap}
+    .chip{padding:8px 14px;min-height:39px;font-size:.9rem;font-weight:600;background:#191a21;color:#d4d3d9;border:1px solid var(--line);border-radius:8px}
+    .chip[aria-current]{background:color-mix(in srgb, var(--genre-color, var(--coral)) 22%, #191a21);border-color:var(--genre-color, var(--coral));color:#fff}
+    .section-kicker{font-size:.85rem;color:var(--muted);margin-top:4px}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 18px}
+    .card-item{min-width:0;display:flex;flex-direction:column;transition:transform .18s ease}
+    .cover{overflow:hidden;position:relative;isolation:isolate;background:linear-gradient(155deg,#252736,#181922);aspect-ratio:0.71;border-radius:10px;border:1px solid rgba(255,255,255,.09)}
+    .cover img{width:100%;height:100%;object-fit:cover;transition:transform .24s ease}
+    .card-item:hover .cover img{transform:scale(1.035)}
+    .card-item:hover h3{color:var(--theme-accent)}
+    .format{position:absolute;top:9px;right:9px;color:#fff;background:#13141ce8;padding:2px 7px;border-radius:4px;font-size:.75rem;font-weight:700}
+    .origin-pill{position:absolute;top:9px;left:9px;color:#fff;background:rgba(19,20,28,.9);border:1px solid rgba(255,255,255,.16);padding:2px 7px;border-radius:4px;font-size:.7rem;font-weight:700}
+    .badges{position:absolute;bottom:9px;left:9px;right:9px;display:flex;gap:5px;flex-wrap:wrap}
+    .badge-tag{background:#13141ce8;border:1px solid rgba(255,255,255,.15);padding:2px 7px;border-radius:4px;font-size:.7rem;font-weight:700}
+    .badge-tag.stream{color:#9ccdad}
+    .badge-tag.game{color:#92bfff}
+    .badge-tag.live{color:#efc66f}
+    .badge-tag.anime-adapt{color:#ff9b7f}
+    .card-item h3{font-size:1.04rem;line-height:1.32;font-weight:720;letter-spacing:-.025em;margin:10px 0 4px}
+    .meta{display:flex;align-items:center;gap:8px;font-size:.84rem;color:#b8b6c1}
+    .meta i{width:6px;height:6px;border-radius:50%;background:var(--genre-color);flex:none}
+    .blurb{margin-top:6px;font-size:.86rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-quick-actions{display:flex;gap:6px;margin-top:10px}
+    .quick-btn{flex:1;padding:6px 8px;border-radius:6px;font-size:.78rem;font-weight:700;background:var(--elevated);border:1px solid var(--line);color:var(--text);text-align:center;transition:all .15s}
+    .quick-btn.stream-now{background:color-mix(in srgb, var(--theme-accent) 22%, #1c1d26);border-color:color-mix(in srgb, var(--theme-accent) 55%, transparent);color:#fff}
+    .quick-btn.stream-now:hover{background:var(--theme-accent);color:#141010}
+    .quick-btn:hover{border-color:#777}
+    .load-more-wrap{display:flex;justify-content:center;margin-top:32px}
+
+    /* Detail Hero & Trailer Player */
+    .detail{
+      position:relative;isolation:isolate;overflow:hidden;margin-top:16px;
+      padding:clamp(22px,3.8vw,48px);
+      background:radial-gradient(at right top, color-mix(in srgb, var(--theme-accent) 28%, #1b1c24), color-mix(in srgb, var(--theme-bg) 82%, #14151c) 72%);
+      border:1px solid color-mix(in srgb, var(--theme-accent) 40%, var(--line));
+      border-radius:18px;display:grid;grid-template-columns:minmax(165px,245px) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,52px);
+      box-shadow:0 24px 60px rgba(0,0,0,.48);
+    }
+    .trailer-backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#0e0f14}
+    .trailer-backdrop img.backdrop-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:blur(6px) saturate(1.25);transform:scale(1.06)}
+    .trailer-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, color-mix(in srgb, var(--theme-bg) 92%, #090a0f) 0%, color-mix(in srgb, var(--theme-bg) 76%, #090a0f) 46%, color-mix(in srgb, var(--theme-bg) 44%, transparent) 100%)}
+    .poster-stack{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+    .detail-poster{width:100%;aspect-ratio:0.71;object-fit:cover;background:#23252e;border-radius:11px;border:1px solid color-mix(in srgb, var(--theme-accent) 48%, rgba(255,255,255,.15));box-shadow:0 18px 36px rgba(0,0,0,.68)}
+    .detail-copy{position:relative;z-index:1}
+    .detail-title{font-size:clamp(2.5rem,4.8vw,4.5rem);line-height:1;margin:11px 0 12px}
+    .detail-copy>.genre-tag{color:var(--theme-accent);display:inline-flex;gap:7px;align-items:center;font-weight:750}
+    .theme-badge{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;background:color-mix(in srgb, var(--theme-accent) 18%, rgba(16,17,22,.82));border:1px solid color-mix(in srgb, var(--theme-accent) 45%, transparent);color:#fff}
+    .facts{display:flex;gap:18px 33px;flex-wrap:wrap;margin:18px 0}
+    .facts dt{font-size:.82rem;color:var(--muted)}
+    .facts dd{margin:2px 0 0;font-weight:650}
+    .story{line-height:1.68;color:#ece9ee;max-width:740px}
+
+    /* Trailer Box */
+    .stream-studio-box{
+      margin-top:28px;
+      background:color-mix(in srgb, var(--theme-bg) 70%, var(--surface));
+      border:1px solid color-mix(in srgb, var(--theme-accent) 35%, var(--line));
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+    .studio-topbar{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      padding:14px 20px;background:rgba(12,13,18,.88);border-bottom:1px solid var(--line);
+    }
+    .studio-viewport{position:relative;background:#050508;aspect-ratio:16/9;max-height:540px;width:100%}
+    .studio-viewport iframe{width:100%;height:100%;border:0;display:block}
+    .studio-lower{padding:20px;display:grid;grid-template-columns:2fr 1fr;gap:20px}
+    .episodes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px;max-height:190px;overflow-y:auto;padding-right:4px}
+    .ep-btn{background:var(--elevated);border:1px solid var(--line);color:var(--text);padding:8px 4px;border-radius:8px;font-weight:700;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:2px;transition:border-color .15s}
+    .ep-btn:hover{border-color:var(--theme-accent)}
+    .ep-btn span.ep-tag{font-size:.66rem;text-transform:uppercase;opacity:.78;color:var(--muted)}
+    .download-panel{background:rgba(15,16,22,.8);border:1px solid var(--line);border-radius:12px;padding:16px}
+
+    /* Official Platforms, Games & Adaptations */
+    .watch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+    .watch-card{background:color-mix(in srgb, var(--theme-bg) 65%, var(--surface));border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .watch-card:hover{border-color:var(--plat-color,var(--theme-accent))}
+    .watch-info{display:flex;align-items:center;gap:12px}
+    .watch-dot{width:11px;height:11px;border-radius:50%;background:var(--plat-color,var(--theme-accent));flex:none}
+    .watch-name{font-weight:750;font-size:1rem}
+    .watch-note{font-size:.82rem;color:var(--muted)}
+    .media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .media-card{background:color-mix(in srgb, var(--theme-bg) 65%, var(--surface));border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+    .media-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .media-year{font-size:.8rem;font-weight:700;color:var(--theme-accent);background:color-mix(in srgb, var(--theme-accent) 18%, #191a21);padding:2px 8px;border-radius:5px}
+    .media-platform{font-size:.84rem;font-weight:600;color:#92bfff}
+    .media-card.live .media-platform{color:#efc66f}
+    .media-card.anime-type .media-platform{color:#9ccdad}
+    .media-empty{background:color-mix(in srgb, var(--theme-bg) 65%, var(--surface));border:1px dashed var(--line);border-radius:12px;padding:18px 20px;color:var(--muted);font-size:.92rem}
+    .genres-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .genre-card{position:relative;isolation:isolate;overflow:hidden;min-height:200px;border-radius:12px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;background:#22232b}
+    .genre-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    .genre-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#111219ed,#14131983),linear-gradient(0deg,#13131bd9,transparent)}
+
+    /* Saved Queue Drawer */
+    .dl-drawer-backdrop{position:fixed;inset:0;background:rgba(5,6,10,.72);backdrop-filter:blur(6px);z-index:90;display:none}
+    .dl-drawer-backdrop.open{display:block}
+    .dl-drawer{
+      position:fixed;top:0;right:-420px;width:100%;max-width:400px;height:100vh;
+      background:#15161e;border-left:1px solid var(--line);z-index:100;padding:22px;
+      transition:right .28s ease;display:flex;flex-direction:column;
+    }
+    .dl-drawer.open{right:0}
+    .dl-item-card{background:var(--elevated);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+
+    footer{border-top:1px solid color-mix(in srgb, var(--theme-accent) 20%, #292a32);padding:25px 0}
+    .footer-inner{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:.88rem;flex-wrap:wrap}
+    .footer-inner>a:last-child{margin-left:auto}
+    .team-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:22px 0}
+    .team-card{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+    .initials{background:#482d28;color:#ffaf96;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:750}
+    .empty{border:1px dashed #43434e;border-radius:12px;padding:32px 24px;display:grid;justify-items:start;gap:10px}
+    .page-title{font-size:clamp(2.8rem,5vw,4.8rem);margin:8px 0 12px}
+
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.studio-lower{grid-template-columns:1fr}}
+    @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{display:block}.poster-stack{width:170px;margin-bottom:18px}.media-grid,.genres-grid,.team-list{grid-template-columns:1fr}.header-inner{flex-wrap:wrap;padding-block:10px}#search-form{width:100%;margin-top:8px}}
+  </style>
+</head>
+<body>
+  <div class="ambient-watermark" id="ambient-watermark" aria-hidden="true">
+    <img class="ambient-watermark-art" id="ambient-watermark-art" src="" alt="">
+    <div class="ambient-watermark-motif" id="ambient-watermark-motif"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="shell header-inner">
+      <a class="brand" href="#discover" aria-label="AniAtlas home">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="9.5" r="5.8"/><ellipse cx="12" cy="9.5" rx="2.7" ry="5.8"/>
+          <path d="M6.2 9.5h11.6M7.3 6.5h9.4M7.3 12.5h9.4"/>
+          <path d="M2 15.5c3.5-1 6.8-.3 10 1.8 3.2-2.1 6.5-2.8 10-1.8v4.5c-3.5-1-6.8-.3-10 1.8-3.2-2.1-6.5-2.8-10-1.8zM12 17.3v4.5"/>
+          <path fill="currentColor" stroke="none" d="M4.5 2l.7 1.8L7 4.5l-1.8.7-.7 1.8-.7-1.8L2 4.5l1.8-.7z"/>
+        </svg>
+        Ani<span>Atlas</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover" data-nav="discover">Discover</a>
+        <a href="#catalog" data-nav="catalog">Anime</a>
+        <a href="#comics" data-nav="comics">Manga &amp; Manhwa</a>
+        <a href="#watchlist" data-nav="watchlist">My List <span class="dl-count-badge" id="wl-nav-badge">0</span></a>
+        <button type="button" class="nav-pill-btn" data-open-downloads>
+          Saved <span class="dl-count-badge" id="dl-nav-badge">0</span>
+        </button>
+        <a href="#genres" data-nav="genres">Genres</a>
+      </nav>
+      <form role="search" id="search-form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.8 4.8"/></svg>
+        <input type="search" id="search" placeholder="Search anime, manhwa, manhua…" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1"></main>
+
+  <!-- Saved Queue Drawer -->
+  <div class="dl-drawer-backdrop" id="dl-backdrop" data-close-downloads></div>
+  <aside class="dl-drawer" id="dl-drawer" aria-label="Saved Titles">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="font-size:1.35rem;font-weight:800;">Saved Bookmarks</h2>
+      <button type="button" class="secondary" style="padding:4px 10px;border-radius:6px;" data-close-downloads>✕</button>
+    </div>
+    <p style="font-size:.84rem;color:var(--muted);margin-bottom:14px;">Bookmarked series and watch-guide notes.</p>
+    <div id="dl-drawer-list" style="flex:1;overflow-y:auto;"></div>
+  </aside>
+
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#discover">Ani<span>Atlas</span></a>
+      <span>Anime, Manga, Manhwa, Manhua, Games &amp; Adaptations</span>
+      <a href="#contact">Team Credits</a>
+    </div>
+  </footer>
+
+  <script>
+    const platformMeta = {
+      "Crunchyroll": { color: "#f47521", url: q => `https://www.crunchyroll.com/search?q=${encodeURIComponent(q)}` },
+      "Netflix": { color: "#e50914", url: q => `https://www.netflix.com/search?q=${encodeURIComponent(q)}` },
+      "Hulu": { color: "#1ce783", url: q => `https://www.hulu.com/search?q=${encodeURIComponent(q)}` },
+      "Prime Video": { color: "#00a8e1", url: q => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&i=instant-video` },
+      "Disney+": { color: "#3b82f6", url: q => `https://www.disneyplus.com/search?q=${encodeURIComponent(q)}` },
+      "HIDIVE": { color: "#00aeef", url: q => `https://www.hidive.com/search?q=${encodeURIComponent(q)}` },
+      "Max": { color: "#a855f7", url: q => `https://play.max.com/search?q=${encodeURIComponent(q)}` },
+      "WEBTOON": { color: "#00dc64", url: q => `https://www.webtoons.com/en/search?keyword=${encodeURIComponent(q)}` },
+      "MANGA Plus": { color: "#dc2626", url: q => `https://mangaplus.shueisha.co.jp/search_result?keyword=${encodeURIComponent(q)}` },
+      "Tapas": { color: "#ffce00", url: q => `https://tapas.io/search?q=${encodeURIComponent(q)}` },
+      "Tappytoon": { color: "#ff5a5f", url: q => `https://www.tappytoon.com/en/search?q=${encodeURIComponent(q)}` },
+      "Bilibili Comics": { color: "#38bdf8", url: q => `https://www.google.com/search?q=${encodeURIComponent(q + " manhua read")}` },
+      "VIZ / Shonen Jump": { color: "#f97316", url: q => `https://www.viz.com/search?search=${encodeURIComponent(q)}` }
+    };
+
+    const EXCLUDED_KEYWORDS = [
+      "boys love", "boy's love", "boys' love", "shounen ai", "shonen ai",
+      "yaoi", "yuri", "shoujo ai", "shojo ai", "girls love", "girl's love",
+      "lgbt", "lgbtq", "gay", "lesbian", "bisexual", "transgender", "queer",
+      "mo dao zu shi", "grandmaster of demonic cultivation", "tian guan ci fu",
+      "heaven official", "given", "banana fish", "yuri on ice", "sasaki and miyano",
+      "bloom into you", "citrus", "dakaretai", "junjou romantica", "sekaiichi hatsukoi",
+      "mdzs", "tgcf", "bj alex", "killing stalking", "painter of the night", "semantic error",
+      "cherry blossoms after winter", "under the green light", "jinx", "love is an illusion",
+      "adachi to shimamura", "citrus+", "strawberry panic", "maria-sama ga miteru",
+      "revolution girl utena", "doukyuusei", "no. 6", "gravitation", "loveless"
+    ];
+
+    function isAllowedEntry(textBlob) {
+      const lower = String(textBlob || "").toLowerCase();
+      return !EXCLUDED_KEYWORDS.some(word => lower.includes(word));
+    }
+
+    const curatedCatalog = [
+      {
+        key: 38000, id: 101922, title: "Demon Slayer: Kimetsu no Yaiba", alias: "Kimetsu no Yaiba", kitsuQuery: "Kimetsu no Yaiba", genre: "action", year: 2019, studio: "ufotable", format: "TV", episodes: 26, duration: 24,
+        trailerId: "VQGCKyvzIM4",
+        theme: { bg: "#140d11", glow: "rgba(232, 69, 90, 0.25)", accent: "#ff5c72", label: "Crimson Nichirin · Taisho Era", motif: "SUN BREATHING · 鬼滅の刃" },
+        watch: [{ platform: "Crunchyroll", note: "Sub & Dub · All Seasons" }, { platform: "Netflix", note: "Sub & Dub" }],
+        story: "After his family is attacked, Tanjiro sets out to find a cure for his younger sister, Nezuko. The mountain boy takes up a sword and enters a hidden war between demon hunters and the creatures that stalk the night.",
+        games: [
+          { title: "Demon Slayer: The Hinokami Chronicles", year: 2021, platform: "PS5, PS4, Xbox, Switch, PC", info: "3D arena fighter by CyberConnect2 covering the Unwavering Resolve and Mugen Train arcs." },
+          { title: "Demon Slayer: Sweep the Board!", year: 2024, platform: "Nintendo Switch, PS5, Xbox, PC", info: "Digital board-game party title set across iconic locations from the series." }
+        ],
+        liveAction: []
+      },
+      {
+        key: 52991, id: 154587, title: "Frieren: Beyond Journey’s End", alias: "Sousou no Frieren", kitsuQuery: "Sousou no Frieren", genre: "fantasy", year: 2023, studio: "MADHOUSE", format: "TV", episodes: 28, duration: 24,
+        trailerId: "Iwr1aLEDpe4",
+        theme: { bg: "#0e151a", glow: "rgba(125, 211, 252, 0.24)", accent: "#7dd3fc", label: "Blue-Moon Weed · Northern Plateau", motif: "BEYOND JOURNEY'S END · 葬送のフリーレン" },
+        watch: [{ platform: "Crunchyroll", note: "Sub & Dub · Complete Season 1" }, { platform: "Netflix", note: "Sub & Dub" }],
+        story: "Decades after her party defeated the Demon King, an elven mage retraces the journey with new companions. Seemingly small detours help Frieren understand the brief human lives she once took for granted.",
+        games: [],
+        liveAction: []
+      },
+      {
+        key: 40748, id: 113415, title: "Jujutsu Kaisen", alias: "Jujutsu Kaisen", kitsuQuery: "Jujutsu Kaisen", genre: "action", year: 2020, studio: "MAPPA", format: "TV", episodes: 24, duration: 24,
+        trailerId: "pkKu9hLT-t8",
+        theme: { bg: "#0d111d", glow: "rgba(56, 189, 248, 0.24)", accent: "#38bdf8", label: "Cursed Energy · Shibuya Veil", motif: "DOMAIN EXPANSION · 呪術廻戦" },
+        watch: [{ platform: "Crunchyroll", note: "Sub & Dub · All Seasons" }, { platform: "Netflix", note: "Sub & Dub" }],
+        story: "Yuji Itadori swallows a cursed object to save his friends and becomes host to a deadly spirit. A school for sorcerers offers him a dangerous way to use his newfound power.",
+        games: [
+          { title: "Jujutsu Kaisen: Cursed Clash", year: 2024, platform: "PS5, PS4, Xbox, Switch, PC", info: "2v2 cursed-technique tag brawler." },
+          { title: "Jujutsu Kaisen: Phantom Parade", year: 2024, platform: "iOS, Android, PC", info: "Turn-based command battle RPG featuring original Fukuoka campus storylines." }
+        ],
+        liveAction: []
+      },
+      {
+        key: 30276, id: 21087, title: "One-Punch Man", alias: "One Punch Man", kitsuQuery: "One Punch Man", genre: "comedy", year: 2015, studio: "MADHOUSE", format: "TV", episodes: 12, duration: 24,
+        trailerId: "Poo5lqoWSGw",
+        theme: { bg: "#17130c", glow: "rgba(250, 204, 21, 0.24)", accent: "#facc15", label: "Z-City · Hero Association Gold", motif: "ONE PUNCH · ワンパンマン" },
+        watch: [{ platform: "Netflix", note: "Sub & Dub" }, { platform: "Crunchyroll", note: "Sub & Dub" }],
+        story: "Saitama can end almost any fight with a single punch, which has made being a hero surprisingly dull. Joining the Hero Association introduces him to paperwork, rankings and a remarkably earnest cyborg.",
+        games: [
+          { title: "One-Punch Man: World", year: 2024, platform: "PC, iOS, Android", info: "3D action RPG set in Z-City." },
+          { title: "One-Punch Man: A Hero Nobody Knows", year: 2020, platform: "PS4, Xbox One, PC", info: "3v3 arena fighter where Saitama arrives mid-battle." }
+        ],
+        liveAction: [
+          { title: "One-Punch Man (Sony Pictures Feature Film)", year: "In Development", format: "Live-Action Feature Film", info: "Hollywood live-action film adaptation in development at Sony Pictures." }
+        ]
+      },
+      {
+        key: 16498, id: 16498, title: "Attack on Titan", alias: "Shingeki no Kyojin", kitsuQuery: "Shingeki no Kyojin", genre: "action", year: 2013, studio: "WIT STUDIO", format: "TV", episodes: 25, duration: 24,
+        trailerId: "MGRm4IzK1SQ",
+        theme: { bg: "#15100e", glow: "rgba(217, 119, 6, 0.24)", accent: "#f59e0b", label: "Wall Maria · Survey Corps Amber", motif: "SHINZO WO SASAGEYO · 進撃の巨人" },
+        watch: [{ platform: "Crunchyroll", note: "Sub & Dub · All Seasons" }, { platform: "Hulu", note: "Sub & Dub" }],
+        story: "Eren and his friends grow up behind enormous walls built to keep Titans out. When a breach destroys their home, the three enlist and discover how little anyone knows about the outside world.",
+        games: [
+          { title: "Attack on Titan 2: Final Battle", year: 2019, platform: "PS4, Xbox One, Switch, PC", info: "High-speed ODM gear action game covering Seasons 1–3." }
+        ],
+        liveAction: [
+          { title: "Attack on Titan: Part 1 & Part 2", year: 2015, format: "Two-Part Live-Action Film", info: "Japanese live-action theatrical films directed by Shinji Higuchi." }
+        ]
+      },
+      {
+        key: 1, id: 1, title: "Cowboy Bebop", alias: "Cowboy Bebop", kitsuQuery: "Cowboy Bebop", genre: "sci-fi", year: 1998, studio: "Sunrise", format: "TV", episodes: 26, duration: 24,
+        trailerId: "QCaEJZqLeTU",
+        theme: { bg: "#0c131d", glow: "rgba(77, 150, 255, 0.24)", accent: "#60a5fa", label: "Astral Jazz · Hyperspace Gate", motif: "SEE YOU SPACE COWBOY" },
+        watch: [{ platform: "Crunchyroll", note: "Sub & Dub · Complete Series" }, { platform: "Netflix", note: "Sub & Dub" }],
+        story: "Aboard the Bebop, a crew of bounty hunters scrapes by on jobs across the solar system. Old debts and unfinished business follow them from one planet to the next.",
+        games: [
+          { title: "Cowboy Bebop: Tsuioku no Serenade", year: 2005, platform: "PlayStation 2", info: "Beat-'em-up action adventure featuring an original story and soundtrack by Yoko Kanno." }
+        ],
+        liveAction: [
+          { title: "Cowboy Bebop (Netflix Series)", year: 2021, format: "Live-Action TV Series", info: "10-episode adaptation starring John Cho as Spike Spiegel." }
+        ]
+      },
+      {
+        key: 42310, id: 120377, title: "Cyberpunk: Edgerunners", alias: "Cyberpunk: Edgerunners", kitsuQuery: "Cyberpunk Edgerunners", genre: "sci-fi", year: 2022, studio: "TRIGGER", format: "Web series", episodes: 10, duration: 24,
+        trailerId: "JtqIas3bYhg",
+        theme: { bg: "#171408", glow: "rgba(250, 204, 21, 0.28)", accent: "#fde047", label: "Night City · Sandevistan Neon", motif: "EDGERUNNERS · NIGHT CITY" },
+        watch: [{ platform: "Netflix", note: "Netflix Exclusive · Sub & Dub" }],
+        story: "A student on the margins of Night City turns to cybernetic implants and a crew of mercenaries. Each upgrade brings him closer to the life he wants and further from the person he was.",
+        games: [
+          { title: "Cyberpunk 2077", year: 2020, platform: "PS5, Xbox Series X/S, PC", info: "Open-world RPG set in Night City featuring the Edgerunners Update (Patch 1.6) crossover items." }
+        ],
+        liveAction: []
+      },
+      {
+        key: 21, id: 21, title: "One Piece", alias: "One Piece", kitsuQuery: "One Piece", genre: "action", year: 1999, studio: "Toei Animation", format: "TV", episodes: 24, duration: 24,
+        trailerId: "S8_YwFLCh4U",
+        theme: { bg: "#170f0e", glow: "rgba(239, 68, 68, 0.25)", accent: "#f87171", label: "Grand Line · Straw Hat Horizon", motif: "KING OF THE PIRATES · ワンピース" },
+        watch: [{ platform: "Crunchyroll", note: "Simulcast Sub & Dub" }, { platform: "Netflix", note: "Selected Arcs" }],
+        story: "Inspired by his childhood idol Shanks, rubber-bodied pirate Monkey D. Luffy sets sail across the Grand Line with his Straw Hat crew to find the legendary treasure One Piece.",
+        games: [
+          { title: "One Piece Odyssey", year: 2023, platform: "PS5, PS4, Xbox, Switch, PC", info: "Turn-based JRPG adventure celebrating the series' 25th anniversary." },
+          { title: "One Piece: Pirate Warriors 4", year: 2020, platform: "PS4, Xbox One, Switch, PC", info: "Musou action game spanning Whole Cake Island and Wano." }
+        ],
+        liveAction: [
+          { title: "One Piece (Netflix Live-Action Series)", year: "2023–Present", format: "Netflix TV Series", info: "Starring Iñaki Godoy as Monkey D. Luffy." }
+        ]
+      },
+      {
+        key: 44511, id: 127230, title: "Chainsaw Man", alias: "Chainsaw Man", kitsuQuery: "Chainsaw Man", genre: "action", year: 2022, studio: "MAPPA", format: "TV", episodes: 12, duration: 24,
+        trailerId: "q15CRdE5Bv0",
+        theme: { bg: "#180d0b", glow: "rgba(239, 68, 68, 0.26)", accent: "#fb7185", label: "Pochita Starter · Public Safety", motif: "CHAINSAW MAN · チェンソーマン" },
+        watch: [{ platform: "Crunchyroll", note: "Sub & Dub · Complete Season 1" }, { platform: "Netflix", note: "Sub & Dub" }],
+        story: "Impoverished devil hunter Denji merges with his pet chainsaw devil Pochita after being betrayed, gaining the ability to transform his limbs into roaring chainsaws.",
+        games: [],
+        liveAction: []
+      },
+      {
+        key: 37521, id: 101348, title: "Vinland Saga", alias: "Vinland Saga", kitsuQuery: "Vinland Saga", genre: "action", year: 2019, studio: "WIT STUDIO", format: "TV", episodes: 24, duration: 24,
+        trailerId: "f8JrZ7Q_p-8",
+        theme: { bg: "#0e1316", glow: "rgba(148, 163, 184, 0.24)", accent: "#94a3b8", label: "North Sea · True Warrior", motif: "VINLAND · ヴィンランド・サガ" },
+        watch: [{ platform: "Netflix", note: "Sub & Dub · Seasons 1–2" }, { platform: "Crunchyroll", note: "Sub & Dub" }],
+        story: "Raised on tales of a peaceful land across the sea, young Thorfinn joins a Viking mercenary band to avenge his father's murder—gradually discovering the true meaning of a warrior.",
+        games: [],
+        liveAction: []
+      }
+    ];
+
+    const curatedComics = [
+      {
+        id: 900001, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Solo Leveling", alias: "Na Honjaman Level Up", kitsuQuery: "Solo Leveling",
+        genre: "action", year: 2018, author: "Chugong · DUBU", chapters: 200, status: "Completed",
+        theme: { bg: "#0c0f1d", glow: "rgba(99, 102, 241, 0.28)", accent: "#818cf8", label: "Shadow Monarch · Arise", motif: "ARISE · 나 혼자만 레벨업" },
+        watch: [{ platform: "Tappytoon", note: "Official English Webtoon" }, { platform: "Tapas", note: "Official English Chapters" }],
+        story: "In a world where hunters battle deadly monsters inside dimensional gates, the notoriously weak E-rank hunter Sung Jinwoo survives a double dungeon and unlocks a mysterious System that lets him level up without limits.",
+        adaptedAnime: [{ title: "Solo Leveling (A-1 Pictures TV Anime)", year: "2024–2025", format: "TV Anime (Seasons 1 & 2)", info: "Blockbuster anime adaptation produced by A-1 Pictures." }],
+        adaptedLiveAction: [{ title: "Solo Leveling (Korean Live-Action Drama)", year: "In Development", format: "Live-Action Series", info: "Korean live-action drama adaptation announced by Kakao Entertainment." }],
+        games: [{ title: "Solo Leveling: ARISE", year: 2024, platform: "PC, iOS, Android", info: "Action RPG developed by Netmarble." }]
+      },
+      {
+        id: 900026, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "The Beginning After the End", alias: "TBATE", kitsuQuery: "The Beginning After the End",
+        genre: "fantasy", year: 2018, author: "TurtleMe · Fuyuki23", chapters: 205, status: "Ongoing",
+        theme: { bg: "#0c141d", glow: "rgba(56, 189, 248, 0.26)", accent: "#38bdf8", label: "Dicathen · Mana Core", motif: "KING GREY · TBATE" },
+        watch: [{ platform: "Tapas", note: "Official English Release" }],
+        story: "King Grey has unrivaled strength, wealth, and prestige in a world governed by martial ability—yet solitude lingers behind him. Reborn as Arthur Leywin in a continent of magic and monsters, he gets a second chance at life and family.",
+        adaptedAnime: [{ title: "The Beginning After the End (TV Anime)", year: 2025, format: "TV Anime Series (Crunchyroll)", info: "Animated adaptation produced by Studio A-CAT." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900027, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Legend of the Northern Blade", alias: "Bukgeomjeongi", kitsuQuery: "Legend of the Northern Blade",
+        genre: "action", year: 2019, author: "Woo-Gak · Hae-Min", chapters: 202, status: "Completed",
+        theme: { bg: "#0d1217", glow: "rgba(96, 165, 250, 0.26)", accent: "#60a5fa", label: "Northern Heavenly Sect · Snow Shadow", motif: "NORTHERN BLADE · 북검전기" },
+        watch: [{ platform: "Tappytoon", note: "Complete Murim Masterpiece" }],
+        story: "After the Northern Heavenly Sect is betrayed and destroyed from within, Jin Mu-Won survives alone in the ruins—secretly mastering his father's forbidden martial arts to avenge his fallen clan.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900028, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Return of the Mount Hua Sect", alias: "Return of the Blossoming Blade", kitsuQuery: "Return of the Mount Hua Sect",
+        genre: "action", year: 2021, author: "Biga · LICO", chapters: 155, status: "Ongoing",
+        theme: { bg: "#170e12", glow: "rgba(244, 114, 182, 0.26)", accent: "#f472b6", label: "Plum Blossom Sword Saint · Chung Myung", motif: "MOUNT HUA · 화산귀환" },
+        watch: [{ platform: "WEBTOON", note: "Official English Serialization" }],
+        story: "Chung Myung, the 13th Disciple of the Great Mount Hua Sect and one of the greatest swordsmen in history, reincarnates 100 years later to find his sect reduced to ruins and resolves to restore its glory.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900003, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Omniscient Reader's Viewpoint", alias: "Jeonjijeok Dokja Sijeom", kitsuQuery: "Omniscient Reader",
+        genre: "fantasy", year: 2020, author: "Sing Shong · Sleepy-C", chapters: 245, status: "Ongoing",
+        theme: { bg: "#0b121b", glow: "rgba(56, 189, 248, 0.25)", accent: "#38bdf8", label: "Star Stream · Fourth Wall", motif: "THREE WAYS TO SURVIVE · 전지적 독자 시점" },
+        watch: [{ platform: "WEBTOON", note: "Official English Serialization" }],
+        story: "Office worker Kim Dokja is the sole reader of an obscure web novel that suddenly becomes reality—giving him exclusive knowledge of every scenario and catastrophe to come.",
+        adaptedAnime: [{ title: "Omniscient Reader (Aniplex / Crunchyroll Anime)", year: "Announced", format: "TV Anime Adaptation", info: "Produced by Aniplex and streaming on Crunchyroll." }],
+        adaptedLiveAction: [{ title: "Omniscient Reader: The Prophet", year: 2025, format: "South Korean Film", info: "Live-action theatrical adaptation." }],
+        games: []
+      },
+      {
+        id: 900029, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "The Greatest Estate Developer", alias: "Yeokdaegeup Yeongji Seolgyesa", kitsuQuery: "The Greatest Estate Developer",
+        genre: "comedy", year: 2021, author: "BK_Moon · Lee Hyunmin", chapters: 185, status: "Ongoing",
+        theme: { bg: "#16120b", glow: "rgba(250, 204, 21, 0.26)", accent: "#facc15", label: "Frontera Barony · Shovel Engineering", motif: "WATER IS GOOD · 역대급 영지 설계사" },
+        watch: [{ platform: "WEBTOON", note: "Official Comedy Fantasy Webtoon" }],
+        story: "Civil engineering student Kim Suho wakes up inside a fantasy novel as disgraced noble Lloyd Frontera—using modern construction blueprints, shady contracts, and sheer greed to turn his bankrupt barony into a paradise.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900030, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "SSS-Class Suicide Hunter", alias: "SSS-Class Revival Hunter", kitsuQuery: "SSS-Class Suicide Hunter",
+        genre: "fantasy", year: 2020, author: "Shin Noah · Bill K", chapters: 135, status: "Ongoing",
+        theme: { bg: "#140d18", glow: "rgba(192, 132, 252, 0.26)", accent: "#c084fc", label: "The Tower · Regression Flame", motif: "SSS-CLASS HUNTER · SSS급 자살헌터" },
+        watch: [{ platform: "Tapas", note: "Official English Release" }],
+        story: "F-rank hunter Kim Gong-ja awakens an S+ skill that copies one skill from whoever kills him—and turns back the clock 24 hours upon death, allowing him to conquer the Tower's toughest floors.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900031, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Doom Breaker", alias: "Reincarnation of the Suicidal Battle God", kitsuQuery: "Doom Breaker",
+        genre: "action", year: 2021, author: "Cheongdam", chapters: 105, status: "Ongoing",
+        theme: { bg: "#170e0c", glow: "rgba(249, 115, 22, 0.26)", accent: "#fb923c", label: "Tartarus · Dragon Slayer Zephyr", motif: "DOOM BREAKER · 투신전생기" },
+        watch: [{ platform: "WEBTOON", note: "Official Action Fantasy" }],
+        story: "The last surviving human warrior Zephyr falls in battle against Tartarus, God of Destruction, only for the gods to send him ten years back into the past to rewrite humanity's extinction.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900032, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Mercenary Enrollment", alias: "Teenage Mercenary", kitsuQuery: "Teenage Mercenary",
+        genre: "action", year: 2020, author: "YC · Rakhyun", chapters: 225, status: "Ongoing",
+        theme: { bg: "#0e1217", glow: "rgba(148, 163, 184, 0.25)", accent: "#cbd5e1", label: "Number 001 · High School Bodyguard", motif: "TEENAGE MERCENARY · 입학용병" },
+        watch: [{ platform: "WEBTOON", note: "Official Action Webtoon" }],
+        story: "Sole survivor of a plane crash who grew up as a top-tier mercenary soldier, Yu Ijin returns to Korea to attend high school and protect his younger sister and grandfather at all costs.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900033, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Eleceed", alias: "Eleceed", kitsuQuery: "Eleceed",
+        genre: "action", year: 2018, author: "Son Jeho · Zhena", chapters: 335, status: "Ongoing",
+        theme: { bg: "#16130b", glow: "rgba(250, 204, 21, 0.26)", accent: "#fde047", label: "Kayden Break · Lightning Speed", motif: "ELECEED · 일렉시드" },
+        watch: [{ platform: "WEBTOON", note: "Official Action Comedy" }],
+        story: "Kind-hearted speedster Jiwoo teams up with Kayden—one of the world's strongest awakened fighters trapped inside the body of a chubby street cat.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900034, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Lookism", alias: "Oemojisangjuui", kitsuQuery: "Lookism",
+        genre: "action", year: 2014, author: "Taejoon Park", chapters: 540, status: "Ongoing",
+        theme: { bg: "#111118", glow: "rgba(248, 113, 113, 0.24)", accent: "#f87171", label: "J-High · Four Major Crews", motif: "LOOKISM · 외모지상주의" },
+        watch: [{ platform: "WEBTOON", note: "Official English Release" }],
+        story: "Bullied high schooler Park Hyungseok wakes up with a second, peak-athletic body—pulling him into underground gang wars across Seoul.",
+        adaptedAnime: [{ title: "Lookism (Studio Mir Netflix Anime)", year: 2022, format: "Netflix Animated Series", info: "Produced by Studio Mir." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900002, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Tower of God", alias: "Sin-ui Tap", kitsuQuery: "Tower of God",
+        genre: "fantasy", year: 2010, author: "SIU", chapters: 650, status: "Ongoing",
+        theme: { bg: "#14100b", glow: "rgba(245, 158, 11, 0.25)", accent: "#fbbf24", label: "Shinsu Floor · Twenty-Fifth Bam", motif: "TOWER OF GOD · 신의 탑" },
+        watch: [{ platform: "WEBTOON", note: "Official Free English Release" }],
+        story: "Twenty-Fifth Bam enters a mysterious, world-sized Tower where wealth, power, and revenge await anyone who reaches the top.",
+        adaptedAnime: [{ title: "Tower of God (Seasons 1 & 2)", year: "2020–2024", format: "TV Anime", info: "Streaming globally on Crunchyroll." }],
+        adaptedLiveAction: [],
+        games: [{ title: "Tower of God: New World", year: 2023, platform: "iOS, Android, PC", info: "Collectible card RPG by Netmarble." }]
+      },
+      {
+        id: 900025, kind: "manhwa", origin: "South Korea", format: "Manhwa",
+        title: "Nano Machine", alias: "Nano Masing", kitsuQuery: "Nano Machine",
+        genre: "action", year: 2020, author: "Han-Joong-Wueol-Ya · Geum-Gang-Bul-Gae", chapters: 245, status: "Ongoing",
+        theme: { bg: "#0b131a", glow: "rgba(34, 211, 238, 0.25)", accent: "#22d3ee", label: "Demonic Cult · 7th Generation Nano", motif: "NANO MACHINE · 나노마신" },
+        watch: [{ platform: "WEBTOON", note: "Official Martial Arts Webtoon" }],
+        story: "Orphaned prince Cheon Yeo-woon of the Demonic Cult is injected with a futuristic Nano Machine by a descendant from the future, transforming him into an unstoppable martial arts master.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900035, kind: "manhua", origin: "China", format: "Manhua",
+        title: "Demonic Emperor (Devil Butler)", alias: "Magic Emperor · Mo Huang Da Guan Jia", kitsuQuery: "Magic Emperor",
+        genre: "action", year: 2019, author: "Ye Xiao · Wuer Manhua", chapters: 660, status: "Ongoing",
+        theme: { bg: "#160b10", glow: "rgba(239, 68, 68, 0.28)", accent: "#f87171", label: "Zhuo Fan · Nine Serenities Secret", motif: "DEMONIC EMPEROR · 魔皇大管家" },
+        watch: [{ platform: "Bilibili Comics", note: "Official Cultivation Manhua" }],
+        story: "Betrayed and slain by his own disciples, Demonic Emperor Zhuo Yifan reincarnates into the body of Zhuo Fan—a lowly family butler bound by a demonic heart contract—using ruthless intellect and forbidden arts to rise back to the summit.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900013, kind: "manhua", origin: "China", format: "Manhua",
+        title: "The King's Avatar", alias: "Quan Zhi Gao Shou", kitsuQuery: "Quan Zhi Gao Shou",
+        genre: "action", year: 2015, author: "Butterfly Blue · D.LAN", chapters: 220, status: "Ongoing",
+        theme: { bg: "#0c141c", glow: "rgba(56, 189, 248, 0.25)", accent: "#38bdf8", label: "Glory Pro League · Lord Grim", motif: "ONE AUTUMN LEAF · 全职高手" },
+        watch: [{ platform: "Bilibili Comics", note: "Official Esports Manhua" }],
+        story: "Forced to retire from his top esports team, legendary 'Glory' pro player Ye Xiu takes a night-shift job at an internet cafe and rebuilds his climb to the championship from scratch on a brand-new server.",
+        adaptedAnime: [{ title: "The King's Avatar (Donghua · Seasons 1–3 & Film)", year: "2017–2024", format: "Animated Series & Movie", info: "Produced by Tencent Penguin Pictures." }],
+        adaptedLiveAction: [{ title: "The King's Avatar (Live-Action Series)", year: 2019, format: "Live-Action Drama (40 Episodes)", info: "Starring Yang Yang as Ye Xiu." }],
+        games: []
+      },
+      {
+        id: 900016, kind: "manhua", origin: "China", format: "Manhua",
+        title: "Martial Peak", alias: "Wu Lian Dian Feng", kitsuQuery: "Martial Peak",
+        genre: "action", year: 2017, author: "Momo · Pikapi", chapters: 3750, status: "Completed",
+        theme: { bg: "#16100c", glow: "rgba(249, 115, 22, 0.25)", accent: "#fb923c", label: "High Heaven Pavilion · Black Book", motif: "MARTIAL PEAK · 武炼巅峰" },
+        watch: [{ platform: "Bilibili Comics", note: "Completed Martial Arts Epic" }],
+        story: "A lowly trial disciple at High Heaven Pavilion discovers a mysterious wordless black book that sets him on a relentless journey across star fields to reach the pinnacle of martial arts.",
+        adaptedAnime: [{ title: "Martial Peak (3D Donghua Adaptation)", year: 2024, format: "3D Animated Series", info: "Animated cultivation adaptation." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900017, kind: "manhua", origin: "China", format: "Manhua",
+        title: "Soul Land (Douluo Dalu)", alias: "Douluo Dalu", kitsuQuery: "Douluo Dalu",
+        genre: "fantasy", year: 2010, author: "Tang Jia San Shao · Mu Feng Chun", chapters: 350, status: "Ongoing",
+        theme: { bg: "#0c141d", glow: "rgba(59, 130, 246, 0.26)", accent: "#60a5fa", label: "Shrek Seven Devils · Blue Silver Grass", motif: "DOULUO DALU · 斗罗大陆" },
+        watch: [{ platform: "Bilibili Comics", note: "Official Fantasy Manhua" }],
+        story: "Reborn into a world of Martial Spirits, Tang San awakens twin spirits and enters Shrek Academy, forging lifelong bonds with his teammates to become a Soul Master legend.",
+        adaptedAnime: [{ title: "Soul Land (Tencent 3D Donghua · 263 Episodes)", year: "2018–2023", format: "Complete 3D Donghua Series", info: "Flagship 3D animated cultivation series." }],
+        adaptedLiveAction: [{ title: "Douluo Continent (Live-Action Drama)", year: 2021, format: "Live-Action Series", info: "40-episode fantasy drama." }],
+        games: []
+      },
+      {
+        id: 900018, kind: "manhua", origin: "China", format: "Manhua",
+        title: "Battle Through the Heavens", alias: "Doupo Cangqiong", kitsuQuery: "Doupo Cangqiong",
+        genre: "action", year: 2012, author: "Tian Can Tu Dou · Ren Xiang", chapters: 450, status: "Ongoing",
+        theme: { bg: "#170f0c", glow: "rgba(239, 68, 68, 0.26)", accent: "#f87171", label: "Heavenly Flame · Xiao Clan", motif: "DOUPO CANGQIONG · 斗破苍穹" },
+        watch: [{ platform: "Bilibili Comics", note: "Official Cultivation Manhua" }],
+        story: "Once hailed as a prodigy before suddenly losing his Dou Qi powers, Xiao Yan discovers a master alchemist's spirit sealed inside his ring and embarks on a quest to collect Heavenly Flames.",
+        adaptedAnime: [{ title: "Battle Through the Heavens (Seasons 1–5 Donghua)", year: "2017–2024", format: "3D Animated Series & Specials", info: "Action donghua adaptation." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900014, kind: "manhua", origin: "China", format: "Manhua",
+        title: "Tales of Demons and Gods", alias: "Yao Shen Ji", kitsuQuery: "Tales of Demons and Gods",
+        genre: "fantasy", year: 2015, author: "Mad Snail · Jiang Ruotai", chapters: 480, status: "Ongoing",
+        theme: { bg: "#16110b", glow: "rgba(245, 158, 11, 0.24)", accent: "#fbbf24", label: "Glory City · Temporal Demon Spirit", motif: "YAO SHEN JI · 妖神记" },
+        watch: [{ platform: "Bilibili Comics", note: "Official Cultivation Manhua" }],
+        story: "Slain while defending humanity against the Sage Emperor, Demon Spiritualist Nie Li awakens back in his thirteen-year-old body—armed with centuries of cultivation secrets to save Glory City.",
+        adaptedAnime: [{ title: "Tales of Demons and Gods (3D Donghua)", year: "2017–2024", format: "3D Animated Series", info: "Long-running cultivation donghua adaptation." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900019, kind: "manhua", origin: "China", format: "Manhua",
+        title: "Apotheosis", alias: "Bai Lian Cheng Shen", kitsuQuery: "Apotheosis",
+        genre: "action", year: 2015, author: "Enjolras · Ranzai Studio", chapters: 1240, status: "Ongoing",
+        theme: { bg: "#14110b", glow: "rgba(234, 179, 8, 0.25)", accent: "#facc15", label: "Dragon Vessel · God Realm", motif: "APOTHEOSIS · 百炼成神" },
+        watch: [{ platform: "Bilibili Comics", note: "Full-Color Martial Manhua" }],
+        story: "Reduced from heir of a noble clan to a training dummy, Luo Zheng refines his own body into an indestructible divine weapon using an ancient cauldron spirit.",
+        adaptedAnime: [{ title: "Apotheosis (Youku 3D Donghua)", year: "2022–2024", format: "3D Animated Series", info: "3D cultivation donghua adaptation." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900007, kind: "manga", origin: "Japan", format: "Manga",
+        title: "Berserk", alias: "Berserk", kitsuQuery: "Berserk",
+        genre: "fantasy", year: 1989, author: "Kentaro Miura · Studio Gaga", chapters: 378, status: "Ongoing",
+        theme: { bg: "#140a0c", glow: "rgba(220, 38, 38, 0.28)", accent: "#f87171", label: "Brand of Sacrifice · Dragon Slayer", motif: "THE BLACK SWORDSMAN · ベルセルク" },
+        watch: [{ platform: "VIZ / Shonen Jump", note: "Dark Horse Digital Volumes" }],
+        story: "Branded for sacrifice and hunted nightly by demonic apostles, lone mercenary Guts wields a massive iron slab across a brutal dark-fantasy world.",
+        adaptedAnime: [{ title: "Berserk (1997 TV Series) & Golden Age Memorial Edition", year: "1997 / 2016", format: "TV Anime & Film Trilogy", info: "Iconic dark-fantasy anime adaptations." }],
+        adaptedLiveAction: [],
+        games: [{ title: "Berserk and the Band of the Hawk", year: 2016, platform: "PS4, PS Vita, PC", info: "Hack-and-slash action game." }]
+      },
+      {
+        id: 900008, kind: "manga", origin: "Japan", format: "Manga",
+        title: "Vagabond", alias: "Vagabond", kitsuQuery: "Vagabond",
+        genre: "action", year: 1998, author: "Takehiko Inoue", chapters: 327, status: "Hiatus",
+        theme: { bg: "#14120e", glow: "rgba(214, 211, 209, 0.20)", accent: "#e7e5e4", label: "Sengoku Ink · Way of the Sword", motif: "INVINCIBLE UNDER THE SUN · バガボンド" },
+        watch: [{ platform: "VIZ / Shonen Jump", note: "VIZBIG & Digital Editions" }],
+        story: "Takehiko Inoue's masterwork reimagines the life of legendary Japanese swordsman Miyamoto Musashi as he travels from bloody duels toward spiritual enlightenment.",
+        adaptedAnime: [],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900010, kind: "manga", origin: "Japan", format: "Manga",
+        title: "Dandadan", alias: "Dandadan", kitsuQuery: "Dandadan",
+        genre: "sci-fi", year: 2021, author: "Yukinobu Tatsu", chapters: 185, status: "Ongoing",
+        theme: { bg: "#150d17", glow: "rgba(236, 72, 153, 0.26)", accent: "#f472b6", label: "Turbo Granny · Serpo UFO", motif: "DANDADAN · ダンダダン" },
+        watch: [{ platform: "MANGA Plus", note: "Simulpub Free Chapters" }, { platform: "VIZ / Shonen Jump", note: "Official English Release" }],
+        story: "High schoolers Momo Ayase, who believes in ghosts, and Okarun, who believes in aliens, dare each other to visit haunted and extraterrestrial hotspots.",
+        adaptedAnime: [{ title: "DAN DA DAN (Science SARU TV Anime)", year: "2024–2025", format: "TV Anime (Netflix & Crunchyroll)", info: "Anime adaptation by Science SARU." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900020, kind: "manga", origin: "Japan", format: "Manga",
+        title: "Vinland Saga (Manga)", alias: "Vinland Saga", kitsuQuery: "Vinland Saga",
+        genre: "action", year: 2005, author: "Makoto Yukimura", chapters: 215, status: "Ongoing",
+        theme: { bg: "#0e1316", glow: "rgba(148, 163, 184, 0.24)", accent: "#94a3b8", label: "North Sea · Farmland & Vinland", motif: "I HAVE NO ENEMIES · ヴィンランド・サガ" },
+        watch: [{ platform: "VIZ / Shonen Jump", note: "Kodansha Hardcover & Digital" }],
+        story: "Following Thorfinn's journey from a vengeance-driven Viking raider to a peaceful explorer seeking a land free of war and slavery across the Atlantic.",
+        adaptedAnime: [{ title: "Vinland Saga (Seasons 1 & 2)", year: "2019–2023", format: "TV Anime (WIT Studio / MAPPA)", info: "Streaming on Netflix and Crunchyroll." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900021, kind: "manga", origin: "Japan", format: "Manga",
+        title: "Monster", alias: "Monster", kitsuQuery: "Monster",
+        genre: "horror", year: 1994, author: "Naoki Urasawa", chapters: 162, status: "Completed",
+        theme: { bg: "#111015", glow: "rgba(161, 161, 170, 0.22)", accent: "#d4d4d8", label: "Düsseldorf · The Nameless Monster", motif: "MONSTER · モンスター" },
+        watch: [{ platform: "VIZ / Shonen Jump", note: "VIZ Signature Perfect Edition" }],
+        story: "Brilliant neurosurgeon Dr. Kenzo Tenma risks his career to save a young boy's life over the city's mayor—only to discover years later that the boy grew into a calculating serial killer.",
+        adaptedAnime: [{ title: "Monster (MADHOUSE 74-Episode TV Anime)", year: 2004, format: "Complete 74-Episode Anime", info: "Psychological thriller adaptation available on Netflix." }],
+        adaptedLiveAction: [],
+        games: []
+      },
+      {
+        id: 900022, kind: "manga", origin: "Japan", format: "Manga",
+        title: "Kingdom", alias: "Kingdom", kitsuQuery: "Kingdom",
+        genre: "action", year: 2006, author: "Yasuhisa Hara", chapters: 820, status: "Ongoing",
+        theme: { bg: "#17110c", glow: "rgba(217, 119, 6, 0.26)", accent: "#f59e0b", label: "Warring States · Great General", motif: "KINGDOM · キングダム" },
+        watch: [{ platform: "MANGA Plus", note: "Official English Serialization" }],
+        story: "During China's Warring States period, war orphan Xin rises from foot soldier to general alongside the young king Ei Sei in a quest to unify the seven kingdoms.",
+        adaptedAnime: [{ title: "Kingdom (Seasons 1–5 TV Anime)", year: "2012–2024", format: "TV Anime Series (Crunchyroll)", info: "Large-scale military strategy anime." }],
+        adaptedLiveAction: [{ title: "Kingdom Live-Action Film Tetralogy", year: "2019–2024", format: "Japanese Blockbuster Films", info: "Starring Kento Yamazaki as Xin." }],
+        games: []
+      }
+    ];
+
+    const genres = {
+      action: { name: "Action", color: "#ff9474", icon: "swords", cover: 38000, kitsuCat: "action", description: "High-stakes fights, daring escapes and heroes who have to act fast." },
+      romance: { name: "Romance", color: "#f396b4", icon: "heart", cover: 32281, kitsuCat: "romance", description: "First loves, missed connections and the courage to tell someone how you feel." },
+      "sci-fi": { name: "Sci-Fi", color: "#92bfff", icon: "orbit", cover: 1, kitsuCat: "science-fiction", description: "Distant planets and imagined technologies that change what it means to be human." },
+      fantasy: { name: "Fantasy", color: "#c0a5ff", icon: "sparkles", cover: 199, kitsuCat: "fantasy", description: "Magic, folklore and journeys into worlds with rules of their own." },
+      "slice-of-life": { name: "Slice of Life", color: "#9ccdad", icon: "leaf", cover: 34798, kitsuCat: "slice-of-life", description: "Everyday friendships and small discoveries." },
+      horror: { name: "Horror", color: "#ca9ccf", icon: "ghost", cover: 7724, kitsuCat: "horror", description: "Uneasy mysteries, creeping dread and encounters with the unknown." },
+      comedy: { name: "Comedy", color: "#efc66f", icon: "smile", cover: 30276, kitsuCat: "comedy", description: "Oddball friendships, unlikely heroes and perfectly timed misunderstandings." }
+    };
+
+    const kitsuCache = JSON.parse(localStorage.getItem("aniatlas_kitsu_v6") || "{}");
+    let watchlist = new Set(JSON.parse(localStorage.getItem("aniatlas_watchlist") || "[101922, 154587]"));
+    let savedPasses = JSON.parse(localStorage.getItem("aniatlas_passes") || "[]");
+
+    let catalog = curatedCatalog.filter(s => isAllowedEntry(`${s.title} ${s.alias} ${s.story}`));
+    let comicsCatalog = curatedComics.filter(c => isAllowedEntry(`${c.title} ${c.alias} ${c.story}`));
+    let heroBanner = kitsuCache["hero_banner"] || "";
+    let animeVisibleLimit = 40;
+    let comicsVisibleLimit = 40;
+
+    function normalize(v) {
+      return String(v).normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    }
+
+    function syncBadges() {
+      const wlEl = document.getElementById("wl-nav-badge");
+      const dlEl = document.getElementById("dl-nav-badge");
+      if (wlEl) wlEl.textContent = watchlist.size;
+      if (dlEl) dlEl.textContent = savedPasses.length;
+    }
+
+    function toggleWatchlist(id) {
+      const numId = Number(id);
+      if (watchlist.has(numId)) watchlist.delete(numId);
+      else watchlist.add(numId);
+      localStorage.setItem("aniatlas_watchlist", JSON.stringify([...watchlist]));
+      syncBadges();
+      render();
+    }
+
+    const DEFAULT_THEME = { bg: "#101116", glow: "rgba(255,121,89,0.08)", accent: "#ff7959", label: "", motif: "" };
+    function getThemeForEntry(entry) {
+      if (!entry) return DEFAULT_THEME;
+      if (entry.theme) return entry.theme;
+      const g = genres[entry.genre] || genres.action;
+      return { bg: "#12131b", glow: "rgba(255,121,89,0.2)", accent: g.color, label: `${g.name} · ${entry.year}`, motif: entry.title.toUpperCase() };
+    }
+
+    function applyTitleTheme(entry) {
+      const root = document.documentElement;
+      const wmArt = document.getElementById("ambient-watermark-art");
+      const wmMotif = document.getElementById("ambient-watermark-motif");
+      if (!entry) {
+        root.style.setProperty("--theme-bg", DEFAULT_THEME.bg);
+        root.style.setProperty("--theme-glow", DEFAULT_THEME.glow);
+        root.style.setProperty("--theme-accent", DEFAULT_THEME.accent);
+        document.body.classList.remove("has-title-theme");
+        if (wmMotif) wmMotif.textContent = "";
+        return;
+      }
+      const th = getThemeForEntry(entry);
+      root.style.setProperty("--theme-bg", th.bg);
+      root.style.setProperty("--theme-glow", th.glow);
+      root.style.setProperty("--theme-accent", th.accent);
+      document.body.classList.add("has-title-theme");
+      if (wmArt) wmArt.src = bannerUrl(entry) || posterUrl(entry);
+      if (wmMotif) wmMotif.textContent = th.motif || entry.title;
+    }
+
+    function fallbackPosterSvg(show) {
+      const g = genres[show?.genre] || { name: show?.format || "Anime", color: "#ff7959" };
+      const titleText = (show?.title || "AniAtlas").slice(0, 22);
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="350" height="490" viewBox="0 0 350 490">
+          <rect width="350" height="490" fill="#181924"/>
+          <circle cx="175" cy="195" r="64" fill="${g.color}" fill-opacity="0.2"/>
+          <text x="175" y="255" fill="#f6f4f3" font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle">${titleText}</text>
+        </svg>`
+      );
+    }
+
+    function posterUrl(show) {
+      if (!show) return "";
+      if (show.poster) return show.poster;
+      const cached = kitsuCache[show.id];
+      return cached?.poster || fallbackPosterSvg(show);
+    }
+
+    function bannerUrl(show) {
+      if (!show) return "";
+      if (show.coverBanner) return show.coverBanner;
+      const cached = kitsuCache[show.id];
+      return cached?.cover || show.poster || cached?.poster || "";
+    }
+
+    function inferWatchPlatforms(year, genre) {
+      if (genre === "sci-fi") return [{ platform: "Netflix", note: "Sub & Dub" }, { platform: "Crunchyroll", note: "Sub & Dub" }];
+      if (year >= 2021) return [{ platform: "Crunchyroll", note: "Sub & Dub" }, { platform: "Hulu", note: "Sub & Dub" }];
+      return [{ platform: "Crunchyroll", note: "Sub & Dub" }, { platform: "HIDIVE", note: "Catalog Stream" }];
+    }
+
+    async function loadKitsuMedia() {
+      const queue = [...catalog, ...comicsCatalog].filter(item => !kitsuCache[item.id]?.poster);
+      for (const item of queue) {
+        try {
+          const endpoint = item.kind ? "manga" : "anime";
+          const res = await fetch(`https://kitsu.app/api/edge/${endpoint}?filter[text]=${encodeURIComponent(item.kitsuQuery || item.title)}&page[limit]=1`, {
+            headers: { "Accept": "application/vnd.api+json" }
+          });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const attr = json?.data?.[0]?.attributes;
+          if (!attr) continue;
+          const poster = attr.posterImage?.large || attr.posterImage?.medium || "";
+          const cover = attr.coverImage?.large || attr.coverImage?.original || "";
+          if (poster) {
+            kitsuCache[item.id] = { poster, cover, slug: attr.slug, trailerId: attr.youtubeVideoId || item.trailerId || "" };
+            if (item.id === 101922 && cover) {
+              heroBanner = cover;
+              kitsuCache["hero_banner"] = cover;
+            }
+            localStorage.setItem("aniatlas_kitsu_v6", JSON.stringify(kitsuCache));
+            document.querySelectorAll(`img[data-show="${item.id}"]`).forEach(img => { img.src = poster; });
+          }
+        } catch (e) {}
+      }
+
+      const seenAnimeNorms = new Set(catalog.map(s => normalize(s.title)));
+      const genreEntries = Object.entries(genres);
+      const offsets = [0, 20, 40, 60];
+
+      for (const offset of offsets) {
+        await Promise.all(genreEntries.map(async ([genreId, gMeta]) => {
+          try {
+            const url = `https://kitsu.app/api/edge/anime?filter[categories]=${gMeta.kitsuCat}&sort=-userCount&page[limit]=20&page[offset]=${offset}`;
+            const res = await fetch(url, { headers: { "Accept": "application/vnd.api+json" } });
+            if (!res.ok) return;
+            const json = await res.json();
+            for (const row of (json?.data || [])) {
+              const a = row.attributes || {};
+              const title = a.titles?.en || a.titles?.en_jp || a.canonicalTitle || "";
+              const syn = a.synopsis || "";
+              if (!title || !isAllowedEntry(`${title} ${syn}`)) continue;
+              const norm = normalize(title);
+              if (seenAnimeNorms.has(norm)) continue;
+              seenAnimeNorms.add(norm);
+
+              const poster = a.posterImage?.large || a.posterImage?.medium || "";
+              if (!poster) continue;
+              const year = a.startDate ? Number(a.startDate.slice(0, 4)) : 2020;
+              const numId = Number(row.id) + 500000;
+              const fmtMap = { TV: "TV", movie: "Movie", OVA: "OVA", ONA: "Web series", special: "Special" };
+
+              catalog.push({
+                key: Number(row.id),
+                id: numId,
+                title,
+                alias: a.titles?.ja_jp || a.titles?.en_jp || title,
+                genre: genreId,
+                year,
+                studio: a.showType === "movie" ? "Feature Film" : "Animation Studio",
+                format: fmtMap[a.subtype] || "TV",
+                episodes: a.episodeCount || 12,
+                duration: a.episodeLength || 24,
+                poster,
+                coverBanner: a.coverImage?.large || poster,
+                trailerId: a.youtubeVideoId || "",
+                watch: inferWatchPlatforms(year, genreId),
+                story: syn.replace(/\(Source:.*?\)/gi, "").trim() || `${title} is a popular ${gMeta.name.toLowerCase()} series.`,
+                games: [],
+                liveAction: []
+              });
+            }
+          } catch (e) {}
+        }));
+        if (route().path === "catalog") render(false);
+      }
+
+      const seenComicNorms = new Set(comicsCatalog.map(c => normalize(c.title)));
+      const subtypeMap = [
+        { subtype: "manhwa", kind: "manhwa", origin: "South Korea", format: "Manhwa", pages: [0, 20, 40, 60, 80] },
+        { subtype: "manhua", kind: "manhua", origin: "China", format: "Manhua", pages: [0, 20, 40] },
+        { subtype: "manga", kind: "manga", origin: "Japan", format: "Manga", pages: [0, 20, 40] }
+      ];
+
+      for (const group of subtypeMap) {
+        for (const offset of group.pages) {
+          try {
+            const url = `https://kitsu.app/api/edge/manga?filter[subtype]=${group.subtype}&sort=-userCount&page[limit]=20&page[offset]=${offset}`;
+            const res = await fetch(url, { headers: { "Accept": "application/vnd.api+json" } });
+            if (!res.ok) continue;
+            const json = await res.json();
+            for (const row of (json?.data || [])) {
+              const a = row.attributes || {};
+              const title = a.titles?.en || a.titles?.en_jp || a.canonicalTitle || "";
+              const syn = a.synopsis || "";
+              if (!title || !isAllowedEntry(`${title} ${syn}`)) continue;
+              const norm = normalize(title);
+              if (seenComicNorms.has(norm)) continue;
+              seenComicNorms.add(norm);
+              const poster = a.posterImage?.large || a.posterImage?.medium || "";
+              if (!poster) continue;
+
+              const numericId = 800000 + Number(row.id);
+              comicsCatalog.push({
+                id: numericId,
+                kind: group.kind,
+                origin: group.origin,
+                format: group.format,
+                title,
+                alias: a.titles?.ja_jp || a.titles?.ko_kr || title,
+                genre: group.kind === "manhwa" || group.kind === "manhua" ? "action" : "fantasy",
+                year: a.startDate ? Number(a.startDate.slice(0, 4)) : 2020,
+                author: a.serialization || group.origin,
+                chapters: a.chapterCount || 120,
+                status: a.status === "finished" ? "Completed" : "Ongoing",
+                poster,
+                coverBanner: a.coverImage?.large || poster,
+                watch: [{
+                  platform: group.kind === "manhwa" ? "WEBTOON" : group.kind === "manhua" ? "Bilibili Comics" : "MANGA Plus",
+                  note: "Official Digital Release"
+                }],
+                story: syn.replace(/\(Source:.*?\)/gi, "").trim() || `${title} is a popular ${group.format} series.`,
+                adaptedAnime: [],
+                adaptedLiveAction: [],
+                games: []
+              });
+            }
+            if (route().path === "comics") render(false);
+          } catch (e) {}
+        }
+      }
+    }
+
+    const icons = {
+      compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
+      dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/>',
+      book: '<path d="M3 4.5c3.4-.8 6.3 0 9 2 2.7-2 5.6-2.8 9-2v14c-3.3-.8-6.3 0-9 2-2.7-2-5.7-2.8-9-2Zm9 2v14"/>',
+      back: '<path d="m15 5-7 7 7 7"/>',
+      tv: '<rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/>',
+      gamepad: '<line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
+      film: '<rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>',
+      play: '<polygon points="5 3 19 12 5 21 5 3"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'
+    };
+
+    const main = document.querySelector("main");
+    const search = document.querySelector("#search");
+
+    function esc(t) {
+      return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+    function icon(name) {
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || ""}</svg>`;
+    }
+    function route() {
+      const [path = "", query = ""] = location.hash.slice(1).split("?");
+      return { path: path || "discover", params: new URLSearchParams(query) };
+    }
+
+    function card(show, index) {
+      const genre = genres[show.genre] || genres.action;
+      const summary = show.story.split(/(?<=[.!?])\s/)[0];
+      const inList = watchlist.has(show.id);
+      return `<article class="card-item" style="--genre-color:${genre.color}">
+        <a href="#anime/${show.id}" data-detail>
+          <div class="cover">
+            <img src="${posterUrl(show)}" onerror="this.onerror=null;this.src='${fallbackPosterSvg(show)}'" data-show="${show.id}" alt="${esc(show.title)}" loading="${index < 10 ? "eager" : "lazy"}">
+            <span class="format">${esc(show.format)}</span>
+            <div class="badges">
+              ${show.watch?.[0] ? `<span class="badge-tag stream">${esc(show.watch[0].platform)}</span>` : ""}
+              ${show.games?.length ? '<span class="badge-tag game">Game</span>' : ""}
+              ${show.liveAction?.length ? '<span class="badge-tag live">Live-Action</span>' : ""}
+            </div>
+          </div>
+          <h3>${esc(show.title)}</h3>
+          <div class="meta"><i></i>${genre.name} · ${show.year}</div>
+          <p class="blurb">${esc(summary)}</p>
+        </a>
+        <div class="card-quick-actions">
+          <a href="#anime/${show.id}?trailer=1" data-detail class="quick-btn stream-now">▶ Trailer</a>
+          <button type="button" class="quick-btn" data-toggle-wl="${show.id}">${inList ? "✓ Saved" : "+ List"}</button>
+        </div>
+      </article>`;
+    }
+
+    function comicCard(comic) {
+      const genre = genres[comic.genre] || genres.fantasy;
+      const summary = comic.story.split(/(?<=[.!?])\s/)[0];
+      return `<a class="card-item" href="#comic/${comic.id}" data-comic-detail style="--genre-color:${genre.color}">
+        <div class="cover">
+          <img src="${posterUrl(comic)}" onerror="this.onerror=null;this.src='${fallbackPosterSvg(comic)}'" data-show="${comic.id}" alt="${esc(comic.title)}" loading="lazy">
+          <span class="origin-pill">${esc(comic.origin)}</span>
+          <span class="format">${esc(comic.format)}</span>
+          <div class="badges">
+            ${comic.adaptedAnime?.length ? '<span class="badge-tag anime-adapt">Anime Adapted</span>' : ""}
+            ${comic.adaptedLiveAction?.length ? '<span class="badge-tag live">Live-Action</span>' : ""}
+            ${comic.games?.length ? '<span class="badge-tag game">Game</span>' : ""}
+          </div>
+        </div>
+        <h3>${esc(comic.title)}</h3>
+        <div class="meta"><i></i>${esc(comic.format)} · ${comic.year}</div>
+        <p class="blurb">${esc(summary)}</p>
+      </a>`;
+    }
+
+    function home() {
+      document.title = "AniAtlas — Anime, Manga, Manhwa & Manhua";
+      const heroSrc = heroBanner || posterUrl(catalog[0]);
+      const manhwaList = comicsCatalog.filter(c => c.kind === "manhwa").slice(0, 10);
+      const manhuaList = comicsCatalog.filter(c => c.kind === "manhua").slice(0, 5);
+      const mangaList = comicsCatalog.filter(c => c.kind === "manga").slice(0, 5);
+
+      return `<section class="hero">
+        <img class="hero-art" src="${heroSrc}" alt=""><div class="hero-shade"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">Anime • Manga • Manhwa • Manhua</div>
+          <h1>Discover your next<br><span>obsession.</span></h1>
+          <p>Explore anime series, watch official trailers, and discover video game spin-offs, live-action adaptations, Korean Manhwa, Chinese Manhua, and Japanese Manga.</p>
+          <div class="actions">
+            <a class="button primary" href="#catalog">${icon("compass")}Explore Anime</a>
+            <a class="button secondary" href="#comics">${icon("book")}Browse Manhwa &amp; Manga</a>
+            <button type="button" class="button secondary" data-surprise>${icon("dice")}Surprise Me</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-row">
+          <div><h2>Featured Anime</h2><p class="section-kicker">Watch official trailers, check episode guides, and explore video games &amp; live-action adaptations</p></div>
+          <a class="text-link" href="#catalog">View all anime &rarr;</a>
+        </div>
+        <div class="grid">${catalog.slice(0, 10).map(card).join("")}</div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-row">
+          <div><h2>Popular Korean Manhwa</h2><p class="section-kicker">Solo Leveling, The Beginning After the End, Northern Blade, Mount Hua Sect &amp; more</p></div>
+          <a class="text-link" href="#comics?kind=manhwa">All Manhwa &rarr;</a>
+        </div>
+        <div class="grid">${manhwaList.map(comicCard).join("")}</div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-row">
+          <div><h2>Popular Chinese Manhua</h2><p class="section-kicker">Demonic Emperor (Devil Butler), The King's Avatar, Martial Peak, Soul Land &amp; more</p></div>
+          <a class="text-link" href="#comics?kind=manhua">All Manhua &rarr;</a>
+        </div>
+        <div class="grid">${manhuaList.map(comicCard).join("")}</div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-row">
+          <div><h2>Classic &amp; Modern Manga</h2><p class="section-kicker">Berserk, Vagabond, Dandadan, Vinland Saga, Monster &amp; Kingdom</p></div>
+          <a class="text-link" href="#comics?kind=manga">All Manga &rarr;</a>
+        </div>
+        <div class="grid">${mangaList.map(comicCard).join("")}</div>
+      </section>`;
+    }
+
+    function listings(path, params) {
+      const requestedGenre = params.get("genre") || "";
+      const query = path === "search" ? (params.get("q") || "").trim() : "";
+      const needle = normalize(query);
+
+      if (query && !isAllowedEntry(query)) {
+        return `<div class="empty"><h3>Filtered Search</h3><p>That search term is excluded from this catalog.</p><a class="button primary" href="#catalog">Browse Catalog</a></div>`;
+      }
+
+      if (path === "search" && query) {
+        const matchedAnime = catalog.filter(show => {
+          const plats = (show.watch || []).map(w => w.platform);
+          const games = (show.games || []).map(g => g.title);
+          const live = (show.liveAction || []).map(l => l.title);
+          return [show.title, show.alias, show.studio, ...plats, ...games, ...live].some(t => normalize(t).includes(needle));
+        });
+        const matchedComics = comicsCatalog.filter(c => {
+          return [c.title, c.alias, c.author, c.format, c.origin].some(t => normalize(t).includes(needle));
+        });
+        document.title = `Results for “${query}” · AniAtlas`;
+        return `<div class="page-head">
+          <h1 class="page-title">Results for “${esc(query)}”</h1>
+          <p>Matching anime, manga, manhwa, manhua, games, and adaptations.</p>
+        </div>
+        ${matchedComics.length ? `<section class="home-section"><div class="section-row"><h2>Manga, Manhwa &amp; Manhua</h2></div><div class="grid">${matchedComics.slice(0, 60).map(comicCard).join("")}</div></section>` : ""}
+        ${matchedAnime.length ? `<section class="home-section"><div class="section-row"><h2>Anime</h2></div><div class="grid">${matchedAnime.slice(0, 60).map(card).join("")}</div></section>` : ""}
+        ${!matchedAnime.length && !matchedComics.length ? `<div class="empty"><h3>No titles found</h3><p>Try searching for Demonic Emperor, Solo Leveling, Northern Blade, or Demon Slayer.</p></div>` : ""}`;
+      }
+
+      const filtered = catalog.filter(show => {
+        if (path === "watchlist") return watchlist.has(show.id);
+        if (requestedGenre && show.genre !== requestedGenre) return false;
+        return true;
+      });
+
+      const heading = path === "watchlist" ? "My List" : "Anime Catalog";
+      document.title = `${heading} · AniAtlas`;
+
+      const genreChips = `<div class="chips" style="margin-bottom:20px;">
+        <a class="chip" href="#catalog" ${!requestedGenre && path !== "watchlist" ? 'aria-current="true"' : ""}>All Genres</a>
+        ${Object.entries(genres).map(([id, g]) => `<a class="chip" href="#catalog?genre=${id}" style="--genre-color:${g.color}" ${requestedGenre === id ? 'aria-current="true"' : ""}>${g.name}</a>`).join("")}
+      </div>`;
+
+      const visibleSlice = path === "watchlist" ? filtered : filtered.slice(0, animeVisibleLimit);
+
+      return `<div class="page-head">
+        <h1 class="page-title">${esc(heading)}</h1>
+        <p>${path === "watchlist" ? "Your saved anime series." : "Browse anime series, watch official trailers, and explore games & live-action adaptations."}</p>
+      </div>
+      ${path !== "watchlist" ? genreChips : ""}
+      ${visibleSlice.length
+        ? `<div class="grid">${visibleSlice.map(card).join("")}</div>
+           ${path !== "watchlist" && filtered.length > visibleSlice.length
+             ? `<div class="load-more-wrap"><button type="button" class="button secondary" data-load-more-anime>Load More Anime</button></div>`
+             : ""}`
+        : `<div class="empty"><h3>No titles found</h3><p>Try clearing your filter or adding titles to your list.</p><a class="button primary" href="#catalog">Browse Catalog</a></div>`}`;
+    }
+
+    function comicsCatalogPage(params) {
+      const kind = (params.get("kind") || "").toLowerCase();
+      const filtered = comicsCatalog.filter(c => !kind || c.kind === kind);
+      const visibleSlice = filtered.slice(0, comicsVisibleLimit);
+      document.title = "Manga, Manhwa & Manhua · AniAtlas";
+      return `<div class="page-head">
+        <div class="eyebrow">Print &amp; Webtoon Library</div>
+        <h1 class="page-title">Manga, Manhwa &amp; Manhua</h1>
+        <p>Browse popular Korean Manhwa, Chinese Manhua, and Japanese Manga.</p>
+      </div>
+      <div class="chips" style="margin-bottom:22px;">
+        <a class="chip" href="#comics" ${!kind ? 'aria-current="true"' : ""}>All</a>
+        <a class="chip" href="#comics?kind=manhwa" ${kind === "manhwa" ? 'aria-current="true"' : ""}>Manhwa — Korea</a>
+        <a class="chip" href="#comics?kind=manhua" ${kind === "manhua" ? 'aria-current="true"' : ""}>Manhua — China</a>
+        <a class="chip" href="#comics?kind=manga" ${kind === "manga" ? 'aria-current="true"' : ""}>Manga — Japan</a>
+      </div>
+      <div class="grid">${visibleSlice.map(comicCard).join("")}</div>
+      ${filtered.length > visibleSlice.length
+        ? `<div class="load-more-wrap"><button type="button" class="button secondary" data-load-more-comics>Load More</button></div>`
+        : ""}`;
+    }
+
+    function genreGuide() {
+      document.title = "Genres · AniAtlas";
+      return `<div class="page-head"><h1 class="page-title">Browse by Genre</h1><p>Pick a mood to filter the catalog.</p></div>
+      <div class="genres-grid">${Object.entries(genres).map(([id, g]) => {
+        const coverShow = catalog.find(s => s.key === g.cover) || catalog[0];
+        return `<a class="genre-card" style="--genre-color:${g.color}" href="#catalog?genre=${id}"><img src="${posterUrl(coverShow)}" alt=""><h2>${g.name}</h2><p style="color:#e1dee5;font-size:.9rem;margin-top:4px;">${g.description}</p></a>`;
+      }).join("")}</div>`;
+    }
+
+    function detail(show) {
+      if (!show) return `<div class="empty"><h3>Anime not found</h3><a class="button primary" href="#catalog">Back to Catalog</a></div>`;
+      document.title = `${show.title} · AniAtlas`;
+      const g = genres[show.genre] || genres.action;
+      const th = getThemeForEntry(show);
+      const fallbackBg = bannerUrl(show) || posterUrl(show);
+      const totalEps = Math.min(show.episodes || 12, 24);
+      const inList = watchlist.has(show.id);
+      const videoId = show.trailerId || kitsuCache[show.id]?.trailerId || "";
+      const primaryPlatform = show.watch?.[0] || { platform: "Crunchyroll", note: "All Episodes" };
+      const primMeta = platformMeta[primaryPlatform.platform] || { url: q => `https://www.crunchyroll.com/search?q=${encodeURIComponent(q)}` };
+
+      const trailerSectionHtml = videoId
+        ? `<section class="stream-studio-box" id="trailer-section">
+            <div class="studio-topbar">
+              <div>
+                <strong style="font-size:1.05rem;">${esc(show.title)} — Official Trailer</strong>
+                <div style="font-size:.82rem;color:var(--muted);">Stream full episodes on official partner platforms below</div>
+              </div>
+            </div>
+            <div class="studio-viewport">
+              <iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1&playsinline=1" title="${esc(show.title)} Official Trailer" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+            </div>
+            <div class="studio-lower">
+              <div>
+                <h3 style="font-size:1rem;font-weight:750;">Episode Guide</h3>
+                <p style="font-size:.82rem;color:var(--muted);">Select an episode to open on ${esc(primaryPlatform.platform)}.</p>
+                <div class="episodes-grid">
+                  ${Array.from({ length: totalEps }, (_, i) => {
+                    const n = i + 1;
+                    return `<a href="${esc(primMeta.url(`${show.title} Episode ${n}`))}" target="_blank" rel="noopener noreferrer" class="ep-btn">
+                      <span>EP ${n}</span>
+                      <span class="ep-tag">Watch &nearr;</span>
+                    </a>`;
+                  }).join("")}
+                </div>
+              </div>
+              <div class="download-panel">
+                <h3 style="font-size:1rem;font-weight:750;margin-bottom:6px;">Save to Bookmarks</h3>
+                <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Keep this title and its streaming links handy in your Saved drawer.</p>
+                <button type="button" class="button primary" style="width:100%;" data-save-pass="${show.id}">
+                  ${icon("download")}Save Bookmark
+                </button>
+              </div>
+            </div>
+          </section>`
+        : "";
+
+      const watchHtml = (show.watch || []).map(w => {
+        const meta = platformMeta[w.platform] || { color: "#ff7959", url: q => `https://www.google.com/search?q=${encodeURIComponent(q)}` };
+        return `<a class="watch-card" style="--plat-color:${meta.color}" href="${esc(meta.url(show.title))}" target="_blank" rel="noopener noreferrer">
+          <div class="watch-info"><span class="watch-dot"></span><div><div class="watch-name">${esc(w.platform)}</div><div class="watch-note">${esc(w.note)}</div></div></div>
+          <span style="font-size:.82rem;font-weight:700;color:${meta.color}">Open &rarr;</span>
+        </a>`;
+      }).join("");
+
+      const gamesHtml = show.games?.length
+        ? `<div class="media-grid">${show.games.map(gm => `
+            <article class="media-card">
+              <div class="media-card-head"><h3>${esc(gm.title)}</h3><span class="media-year">${esc(gm.year)}</span></div>
+              <div class="media-platform">${esc(gm.platform)}</div>
+              <p style="color:var(--muted);font-size:.9rem;">${esc(gm.info)}</p>
+            </article>`).join("")}</div>`
+        : `<div class="media-empty">No official console or PC video game adaptation listed for this series yet.</div>`;
+
+      const liveHtml = show.liveAction?.length
+        ? `<div class="media-grid">${show.liveAction.map(la => `
+            <article class="media-card live">
+              <div class="media-card-head"><h3>${esc(la.title)}</h3><span class="media-year">${esc(la.year)}</span></div>
+              <div class="media-platform">${esc(la.format)}</div>
+              <p style="color:var(--muted);font-size:.9rem;">${esc(la.info)}</p>
+            </article>`).join("")}</div>`
+        : `<div class="media-empty">No live-action film or television adaptation has been produced for this series.</div>`;
+
+      return `<a class="back" href="#catalog">${icon("back")}Back to Catalog</a>
+      <article class="detail">
+        <div class="trailer-backdrop">
+          ${fallbackBg ? `<img class="backdrop-fallback" src="${fallbackBg}" alt="">` : ""}
+        </div>
+        <div class="trailer-shade"></div>
+        <div class="poster-stack">
+          <img class="detail-poster" src="${posterUrl(show)}" onerror="this.onerror=null;this.src='${fallbackPosterSvg(show)}'" data-show="${show.id}" alt="${esc(show.title)}">
+        </div>
+        <div class="detail-copy">
+          <div>
+            <span class="genre-tag" style="color:${g.color}">${g.name}</span>
+            <span class="theme-badge">${esc(th.label)}</span>
+          </div>
+          <h1 class="detail-title">${esc(show.title)}</h1>
+          <dl class="facts">
+            <div><dt>Released</dt><dd>${show.year}</dd></div>
+            <div><dt>Format</dt><dd>${esc(show.format)}</dd></div>
+            <div><dt>Studio</dt><dd>${esc(show.studio)}</dd></div>
+            <div><dt>Episodes</dt><dd>${show.episodes}</dd></div>
+          </dl>
+          <p class="story">${esc(show.story)}</p>
+          <div class="actions">
+            ${videoId ? `<a class="button primary" href="#trailer-section">${icon("play")}Watch Trailer</a>` : ""}
+            <a class="button ${videoId ? "secondary" : "primary"}" href="${esc(primMeta.url(show.title))}" target="_blank" rel="noopener noreferrer">Watch on ${esc(primaryPlatform.platform)} &nearr;</a>
+            <button type="button" class="button secondary" data-toggle-wl="${show.id}">${inList ? "✓ In My List" : "+ Add to My List"}</button>
+          </div>
+        </div>
+      </article>
+
+      ${trailerSectionHtml}
+
+      <section class="home-section">
+        <div class="section-row"><h2 class="section-title-icon">${icon("tv")}Where to Watch Full Episodes</h2></div>
+        <div class="watch-grid">${watchHtml}</div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-row"><h2 class="section-title-icon">${icon("gamepad")}Official Video Games</h2></div>
+        ${gamesHtml}
+      </section>
+
+      <section class="home-section">
+        <div class="section-row"><h2 class="section-title-icon">${icon("film")}Live-Action Adaptations</h2></div>
+        ${liveHtml}
+      </section>`;
+    }
+
+    function comicDetail(comic) {
+      if (!comic) return `<div class="empty"><h3>Series not found</h3><a class="button primary" href="#comics">Back to Library</a></div>`;
+      document.title = `${comic.title} (${comic.format}) · AniAtlas`;
+      const g = genres[comic.genre] || genres.fantasy;
+      const watchHtml = (comic.watch || []).map(w => {
+        const meta = platformMeta[w.platform] || { color: "#ff7959", url: q => `https://www.google.com/search?q=${encodeURIComponent(q)}` };
+        return `<a class="watch-card" style="--plat-color:${meta.color}" href="${esc(meta.url(comic.title))}" target="_blank" rel="noopener noreferrer">
+          <div class="watch-info"><span class="watch-dot"></span><div><div class="watch-name">${esc(w.platform)}</div><div class="watch-note">${esc(w.note)}</div></div></div>
+          <span style="font-size:.82rem;font-weight:700;color:${meta.color}">Read &rarr;</span>
+        </a>`;
+      }).join("");
+
+      return `<a class="back" href="#comics">${icon("back")}Back to Manga &amp; Manhwa</a>
+      <article class="detail">
+        <div class="trailer-backdrop"><img class="backdrop-fallback" src="${posterUrl(comic)}" alt=""></div>
+        <div class="trailer-shade"></div>
+        <div class="poster-stack"><img class="detail-poster" src="${posterUrl(comic)}" alt="${esc(comic.title)}"></div>
+        <div class="detail-copy">
+          <span class="genre-tag" style="color:${g.color}">${esc(comic.format)} · ${esc(comic.origin)}</span>
+          <h1 class="detail-title">${esc(comic.title)}</h1>
+          <dl class="facts">
+            <div><dt>Started</dt><dd>${comic.year}</dd></div>
+            <div><dt>Creator</dt><dd>${esc(comic.author)}</dd></div>
+            <div><dt>Status</dt><dd>${esc(comic.status)} (${comic.chapters} ch.)</dd></div>
+          </dl>
+          <p class="story">${esc(comic.story)}</p>
+        </div>
+      </article>
+      <section class="home-section">
+        <div class="section-row"><h2>Where to Read</h2></div>
+        <div class="watch-grid">${watchHtml}</div>
+      </section>
+      <section class="home-section">
+        <div class="section-row"><h2 class="section-title-icon">${icon("tv")}Anime &amp; Donghua Adaptations</h2></div>
+        ${comic.adaptedAnime?.length
+          ? `<div class="media-grid">${comic.adaptedAnime.map(a => `<article class="media-card anime-type"><div class="media-card-head"><h3>${esc(a.title)}</h3><span class="media-year">${esc(a.year)}</span></div><div class="media-platform">${esc(a.format)}</div><p style="color:var(--muted);font-size:.9rem;">${esc(a.info)}</p></article>`).join("")}</div>`
+          : `<div class="media-empty">No official anime or donghua adaptation yet.</div>`}
+      </section>
+      <section class="home-section">
+        <div class="section-row"><h2 class="section-title-icon">${icon("film")}Live-Action Adaptations</h2></div>
+        ${comic.adaptedLiveAction?.length
+          ? `<div class="media-grid">${comic.adaptedLiveAction.map(l => `<article class="media-card live"><div class="media-card-head"><h3>${esc(l.title)}</h3><span class="media-year">${esc(l.year)}</span></div><div class="media-platform">${esc(l.format)}</div><p style="color:var(--muted);font-size:.9rem;">${esc(l.info)}</p></article>`).join("")}</div>`
+          : `<div class="media-empty">No live-action adaptation yet.</div>`}
+      </section>
+      <section class="home-section">
+        <div class="section-row"><h2 class="section-title-icon">${icon("gamepad")}Official Video Games</h2></div>
+        ${comic.games?.length
+          ? `<div class="media-grid">${comic.games.map(gm => `<article class="media-card"><div class="media-card-head"><h3>${esc(gm.title)}</h3><span class="media-year">${esc(gm.year)}</span></div><div class="media-platform">${esc(gm.platform)}</div><p style="color:var(--muted);font-size:.9rem;">${esc(gm.info)}</p></article>`).join("")}</div>`
+          : `<div class="media-empty">No official video game adaptation listed yet.</div>`}
+      </section>`;
+    }
+
+    function contact() {
+      document.title = "Team Credits · AniAtlas";
+      return `<section class="page-head"><h1 class="page-title">Team Credits</h1><p>Anime, Manga, Manhwa &amp; Manhua Discovery Platform.</p></section>
+      <div class="team-list">
+        <article class="team-card"><span class="initials">AR</span><div><h2>Abdul Rehman Hafeez</h2><p>BSEE-26040</p></div></article>
+        <article class="team-card"><span class="initials">MS</span><div><h2>M. Sayyam Shahbaz</h2><p>BSEE-26064</p></div></article>
+      </div>`;
+    }
+
+    function renderDownloadsDrawer() {
+      const list = document.getElementById("dl-drawer-list");
+      if (!list) return;
+      if (!savedPasses.length) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:.9rem;">No titles bookmarked yet.</p>`;
+        return;
+      }
+      list.innerHTML = savedPasses.map((d, idx) => `
+        <div class="dl-item-card">
+          <div style="font-weight:750;margin-bottom:3px;">${esc(d.title)}</div>
+          <div style="font-size:.8rem;color:var(--muted);margin-bottom:10px;">${esc(d.platform || "Saved Guide")}</div>
+          <div style="display:flex;gap:6px;">
+            <a href="#anime/${d.animeId}" data-detail data-close-downloads class="quick-btn stream-now">Open Page</a>
+            <button type="button" class="quick-btn" data-export-dl="${idx}">⬇ Export</button>
+            <button type="button" class="quick-btn" data-remove-dl="${idx}">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function render(scrollTop = false) {
+      const { path, params } = route();
+      document.querySelectorAll("[data-nav]").forEach(a => {
+        if (a.dataset.nav === path) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      if (path === "discover") {
+        applyTitleTheme(null);
+        main.innerHTML = home();
+      } else if (path === "catalog" || path === "search" || path === "watchlist") {
+        applyTitleTheme(null);
+        main.innerHTML = listings(path, params);
+      } else if (path === "comics") {
+        applyTitleTheme(null);
+        main.innerHTML = comicsCatalogPage(params);
+      } else if (path === "genres") {
+        applyTitleTheme(null);
+        main.innerHTML = genreGuide();
+      } else if (path === "contact") {
+        applyTitleTheme(null);
+        main.innerHTML = contact();
+      } else if (path.startsWith("anime/")) {
+        const show = catalog.find(s => String(s.id) === path.slice(6));
+        applyTitleTheme(show || null);
+        main.innerHTML = detail(show);
+        if (show && params.get("trailer") === "1") {
+          setTimeout(() => document.getElementById("trailer-section")?.scrollIntoView({ behavior: "smooth" }), 80);
+        }
+      } else if (path.startsWith("comic/")) {
+        const comic = comicsCatalog.find(c => String(c.id) === path.slice(6));
+        applyTitleTheme(comic || null);
+        main.innerHTML = comicDetail(comic);
+      } else {
+        applyTitleTheme(null);
+        main.innerHTML = home();
+      }
+
+      syncBadges();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    search.addEventListener("input", () => {
+      const q = search.value.trim();
+      location.hash = q ? `#search?q=${encodeURIComponent(q)}` : "#catalog";
+    });
+
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-load-more-anime]")) {
+        animeVisibleLimit += 50;
+        render(false);
+        return;
+      }
+      if (e.target.closest("[data-load-more-comics]")) {
+        comicsVisibleLimit += 50;
+        render(false);
+        return;
+      }
+
+      const wlBtn = e.target.closest("[data-toggle-wl]");
+      if (wlBtn) {
+        toggleWatchlist(wlBtn.dataset.toggleWl);
+        return;
+      }
+
+      if (e.target.closest("[data-surprise]")) {
+        const pick = catalog[Math.floor(Math.random() * catalog.length)];
+        location.hash = `#anime/${pick.id}`;
+        return;
+      }
+
+      if (e.target.closest("[data-open-downloads]")) {
+        renderDownloadsDrawer();
+        document.getElementById("dl-drawer").classList.add("open");
+        document.getElementById("dl-backdrop").classList.add("open");
+        return;
+      }
+
+      if (e.target.closest("[data-close-downloads]")) {
+        document.getElementById("dl-drawer").classList.remove("open");
+        document.getElementById("dl-backdrop").classList.remove("open");
+      }
+
+      const saveBtn = e.target.closest("[data-save-pass]");
+      if (saveBtn) {
+        const show = catalog.find(s => String(s.id) === saveBtn.dataset.savePass);
+        if (show) {
+          savedPasses.unshift({ animeId: show.id, title: show.title, platform: show.watch?.[0]?.platform || "Official Partner" });
+          localStorage.setItem("aniatlas_passes", JSON.stringify(savedPasses));
+          syncBadges();
+          saveBtn.textContent = "✓ Saved to Bookmarks";
+        }
+        return;
+      }
+
+      const expBtn = e.target.closest("[data-export-dl]");
+      if (expBtn) {
+        const item = savedPasses[Number(expBtn.dataset.exportDl)];
+        if (item) {
+          const blob = new Blob([`AniAtlas Bookmark\nTitle: ${item.title}\nWhere to Watch: ${item.platform}\n`], { type: "text/plain" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `${item.title.replace(/\s+/g, "_")}_Guide.txt`;
+          a.click();
+        }
+        return;
+      }
+
+      const remBtn = e.target.closest("[data-remove-dl]");
+      if (remBtn) {
+        savedPasses.splice(Number(remBtn.dataset.removeDl), 1);
+        localStorage.setItem("aniatlas_passes", JSON.stringify(savedPasses));
+        syncBadges();
+        renderDownloadsDrawer();
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      animeVisibleLimit = 40;
+      comicsVisibleLimit = 40;
+      render(true);
+    });
+    render();
+    loadKitsuMedia();
+  </script>
+</body>
+</html>
